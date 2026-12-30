@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DND Shield India — Landing Page
 
-## Getting Started
+Premium, conversion-focused landing page for the Android app **DND Shield India** — a privacy-first, on-device guardian against spam calls and telemarketing fraud, with TRAI DND (`1909`) activation and guided Sanchar Saathi reporting.
 
-First, run the development server:
+> Independent project. Not affiliated with TRAI, DoT, Sanchar Saathi, or the Government of India.
+
+## Tech Stack
+
+- **Next.js 16** (App Router, Turbopack) + **React 19**
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Framer Motion** + **Lucide React**
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The dev server runs on **http://localhost:3002**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Or double-click `START-LANDING.bat` on Windows (production build + start on port `3002`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Production Build
 
-## Learn More
+```bash
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app/page.tsx` — Section composition and page flow
+- `src/app/layout.tsx` — Metadata, fonts, viewport
+- `src/app/globals.css` — Tailwind v4 theme tokens and shared CSS classes
+- `src/components/sections/` — Navbar, Hero, Stats, Features, Screenshots, Why India, Citizen Benefits, Government Benefits, How It Works, Download CTA, Footer
+- `public/images/screens/` — Real app screenshots captured from the running app on Android (no mockups)
+- `public/downloads/dnd-shield-india.apk` — Direct APK download served by the page
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to Vercel
 
-## Deploy on Vercel
+This repository is a standalone Next.js app (no monorepo root directory configuration needed). Import the repository in Vercel with the default **Next.js** framework preset; `npm run build` works out of the box.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Note on the Bundled APK
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before a public store-grade launch, replace `public/downloads/dnd-shield-india.apk` with your **signed release APK** (same path) if you want to serve a release build rather than the current debug APK.
